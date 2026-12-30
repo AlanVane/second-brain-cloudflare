@@ -5,6 +5,10 @@
 <p align="center"><strong>One memory for Claude, ChatGPT, Cursor, Codex CLI, and other MCP tools, running in your own Cloudflare account.</strong></p>
 
 <p align="center">
+  <a href="https://www.producthunt.com/posts/second-brain-for-ai-4-2"><picture><source media="(prefers-color-scheme: light)" srcset="https://api.producthunt.com/widgets/embed-image/v1/top-post-badge.svg?post_id=1377989&amp;theme=light&amp;period=daily"><img src="https://api.producthunt.com/widgets/embed-image/v1/top-post-badge.svg?post_id=1377989&amp;theme=dark&amp;period=daily" alt="Second Brain for AI 4.2 - #2 Product of the Day on Product Hunt" width="250" height="54"></picture></a>
+</p>
+
+<p align="center">
   <a href="https://github.com/rahilp/second-brain-cloudflare/releases/latest"><img src="https://img.shields.io/badge/Download%20for-Mac-1f1f1f?style=for-the-badge" alt="Download for Mac"></a>
   <a href="https://github.com/rahilp/second-brain-cloudflare/releases/latest"><img src="https://img.shields.io/badge/Download%20for-Windows-0078D4?style=for-the-badge" alt="Download for Windows"></a>
 </p>
@@ -257,7 +261,7 @@ When Cloudflare shows the configuration form, enter:
 
 | FIELD | VALUE |
 | --- | --- |
-| AUTH_TOKEN | The token you created |
+| AUTH_TOKEN | The token you created. Replace anything already in this field |
 | DIMENSION | `384` |
 | METRIC | `cosine` |
 
@@ -326,7 +330,7 @@ A successful response looks like `{"ok":true,"id":"..."}`.
 - **OpenCode:** a native V2 plugin that recalls project context before the first model call and saves the conversation when a session goes quiet or ends ([`integrations/opencode-plugin/`](integrations/opencode-plugin/))
 - **VS Code Copilot (Local harness):** session-start recall ([`integrations/vscode-copilot-hooks/`](integrations/vscode-copilot-hooks/))
 - **Gemini CLI:** session-start recall ([`integrations/gemini-cli-hooks/`](integrations/gemini-cli-hooks/))
-- **Dashboard:** Capture, recall, browse, graph, share, back up, and restore from the built-in web interface. Settings can turn on Clickable links, off by default, so `http` and `https` addresses in a memory open in a new tab.
+- **Dashboard:** Capture, recall, browse, graph, share, back up, and restore from the built-in web interface. An optional Kanban tab shows `#task` memories in To Do, In Progress, In Review, Blocked, and Done, leaving out agent logs such as `claude-response`. Memories shows all tasks by default and can hide completed tasks or every task. Settings can turn the Kanban board and that Memories filter off, which restores the plain list and graph. Settings can also turn on Clickable links, off by default, so `http` and `https` addresses in a memory open in a new tab.
 
 Not yet supported, revisit later: **Windsurf** (the Cascade editor — no documented session-start context injection event, only a post-response hook; this assessment predates and does not apply to the current Devin CLI/Desktop, which is supported above); **Oh My Pi** (a plugin/event-callback API, not stdin/stdout scripts, so it needs its own integration model rather than an adapter like the ones above).
 
