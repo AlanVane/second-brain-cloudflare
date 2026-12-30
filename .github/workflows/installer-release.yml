@@ -27,6 +27,9 @@ permissions:
 
 jobs:
   build:
+    # This fork only deploys the Worker and does not build the desktop app.
+    # Skip the macOS and Windows installer builds here; upstream still runs them.
+    if: github.repository == 'rahilp/second-brain-cloudflare'
     strategy:
       fail-fast: false
       matrix:
@@ -396,7 +399,7 @@ jobs:
   # The release stays a draft until BOTH platforms built and verified, so a
   # published release never contains just one OS.
   publish:
-    if: startsWith(github.ref, 'refs/tags/installer-v')
+    if: github.repository == 'rahilp/second-brain-cloudflare' && startsWith(github.ref, 'refs/tags/installer-v')
     needs: build
     runs-on: ubuntu-latest
     steps:
