@@ -156,6 +156,9 @@ jobs:
   # and WebView2 are provided by the OS and the runner image), so there is no
   # apt list here to drift out of step with a runner upgrade.
   desktop:
+    # This fork only deploys the Worker and does not build the desktop app.
+    # Skip the macOS and Windows legs here; upstream still runs them.
+    if: github.repository == 'rahilp/second-brain-cloudflare'
     strategy:
       # Report both platforms. Without this a macOS failure cancels the Windows
       # job and hides whatever it would have found.
@@ -211,6 +214,8 @@ jobs:
   # code comes back. No secrets: it uses a dummy credential for a port nothing
   # listens on.
   hooks-windows:
+    # Windows-only hook checks are upstream's job; this fork does not use them.
+    if: github.repository == 'rahilp/second-brain-cloudflare'
     runs-on: windows-latest
     timeout-minutes: 30
     steps:
